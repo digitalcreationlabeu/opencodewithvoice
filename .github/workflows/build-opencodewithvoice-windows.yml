@@ -37,6 +37,7 @@ jobs:
         working-directory: packages/desktop
         env:
           OPENCODE_CHANNEL: dev
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
         run: bunx electron-builder --win --x64 --publish never --config electron-builder.config.ts
 
       - name: Prepare artifact
