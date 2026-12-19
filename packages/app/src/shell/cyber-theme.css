@@ -1,0 +1,24 @@
+/* Minimal header branding styling — no aggressive/layout-breaking rules */
+@keyframes cyberShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+@keyframes brandHue {
+  0% { filter: hue-rotate(0deg) drop-shadow(0 0 10px rgba(57,255,20,.55)) drop-shadow(0 0 24px rgba(0,229,255,.35)); }
+  100% { filter: hue-rotate(360deg) drop-shadow(0 0 10px rgba(57,255,20,.55)) drop-shadow(0 0 24px rgba(0,229,255,.35)); }
+}
+.header-title {
+  font-size: clamp(18px, 2.4vw, 34px);
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+  font-family: Consolas, 'Courier New', monospace;
+  letter-spacing: 0.14em;
+  background: linear-gradient(90deg,#39ff14,#00e5ff,#ff00ff,#ffe600,#39ff14);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(57,255,20,.55)) drop-shadow(0 0 24px rgba(0,229,255,.35));
+  animation: cyberShift 6s linear infinite, brandHue 8s linear infinite;
+}
