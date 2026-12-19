@@ -1,40 +1,40 @@
 # OpenCodeWithVoice (Windows)
 
-Fork OpenCode Desktop cu **Gemini Live voice** integrat, împachetat ca installer Windows.  
-Utilizatorul își folosește **propria cheie API Gemini** (nu este inclusă).
+An OpenCode Desktop fork with built-in **Gemini Live voice**, packaged as a Windows installer.  
+Use **your own Gemini API key** (no key is included).
 
-> Upstream: [anomalyco/opencode](https://github.com/anomalyco/opencode) (licență AGPL-3.0 păstrată)
+> Upstream: [anomalyco/opencode](https://github.com/anomalyco/opencode) (AGPL-3.0 license retained)
 
-## Download (recomandat)
+## Download (recommended)
 
-1. Deschide pagina de release-uri:
+1. Open Releases:
    - https://github.com/digitalcreationlabeu/opencodewithvoice/releases
-2. Descarcă **`opencodewithvoice.exe`** (Assets).
-3. Rulează installerul și deschide aplicația.
+2. Download **`opencodewithvoice.exe`** from Assets.
+3. Run the installer and open the app.
 
-Dacă release-ul este încă în curs de build, verifică:
+If the release build is still running, check:
 - https://github.com/digitalcreationlabeu/opencodewithvoice/actions
 
-## Cum pui cheia Gemini (obligatoriu)
+## Set your Gemini API key (required)
 
-Installerul **NU conține chei API**.
+The installer **does NOT include any API key**.
 
-Setează una dintre variabilele de mediu (Windows) înainte să pornești aplicația:
+Set one of these environment variables before launching the app:
 
-- `GEMINI_API_KEY` (recomandat)
+- `GEMINI_API_KEY` (recommended)
 - `GOOGLE_API_KEY`
 - `GOOGLE_GENERATIVE_AI_API_KEY`
 
-Exemplu (PowerShell, temporar în sesiune):
+PowerShell example (current session only):
 ```powershell
-$env:GEMINI_API_KEY="CHEIA_TA_AICI"
+$env:GEMINI_API_KEY="YOUR_KEY_HERE"
 ```
 
-Pentru setare permanentă în Windows: *System Properties → Environment Variables*.
+For a permanent Windows setting: *System Properties → Environment Variables*.
 
-## Build local (dacă vrei să-l construiești singur)
+## Build locally (optional)
 
-Cerințe: Bun + Node.js (vezi workflow-ul).
+Requirements: Bun + Node.js (see workflow).
 
 ```powershell
 bun install
@@ -45,20 +45,20 @@ bunx electron-builder --win --x64 --publish never --config electron-builder.conf
 
 Output: `packages/desktop/dist/*.exe`
 
-## Build automat pe GitHub
+## GitHub build
 
 Workflow: `.github/workflows/build-opencodewithvoice-windows.yml`
 
-- rulează manual din Actions (`workflow_dispatch`)
-- sau automat la tag `v*`
-- publică `opencodewithvoice.exe` ca artifact / asset la release
+- manual run from Actions (`workflow_dispatch`)
+- or automatic on `v*` tags
+- publishes `opencodewithvoice.exe` as a build artifact / release asset
 
-## Securitate
+## Security
 
-- Nu comite chei API.
-- Nu include chei în issues/log-uri/screenshots.
-- Codul voice citește cheia la runtime (env/local storage), nu o hardcodează.
+- Do not commit API keys.
+- Do not share keys in issues, logs, or screenshots.
+- The voice integration reads the key at runtime (env/local storage), not hardcoded.
 
-## Licență
+## License
 
-AGPL-3.0 (moștenită din OpenCode). Vezi [LICENSE](./LICENSE).
+AGPL-3.0 (inherited from OpenCode). See [LICENSE](./LICENSE).
